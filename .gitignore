@@ -1,0 +1,36 @@
+# Python environments
+.venv/
+venv/
+env/
+
+# Python and notebook caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local credentials and environment variables
+.env
+.env.*
+!.env.example
+
+# Machine-specific editor settings
+.vscode/
+.idea/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Test coverage and build artifacts
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Raw data, notebooks, figures, and reports are intentionally not ignored.
+# Review notebook outputs and downloaded-file redistribution terms before publishing.

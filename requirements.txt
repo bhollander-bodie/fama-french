@@ -1,0 +1,11 @@
+# Direct dependencies verified in the project's Python 3.14.7 environment.
+# Transitive dependencies are resolved by pip; this is not a full lockfile.
+pandas==3.0.6
+numpy==2.5.3
+scipy==1.18.1
+statsmodels==0.15.0
+matplotlib==3.11.2
+seaborn==0.13.2
+requests==2.34.2
+ipykernel==7.3.0
+pytest==9.1.1
