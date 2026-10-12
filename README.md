@@ -1,33 +1,48 @@
 # Fama-French Three-Factor Replication
 
-An equity asset-pricing research project in Python based on Fama and French (1993), *Common risk factors in the returns on stocks and bonds*.
+Does adding size and value factors to the market factor explain average returns across diversified US equity portfolios better than the CAPM?
 
-**Research question:** Does adding size and value factors to the market factor explain average returns across 25 US size/book-to-market portfolios better than the CAPM?
+**Status (2026-10-12):** Data ingestion, cleaning, validation, monthly plots, full-history cumulative factor plots, and the combined monthly export are implemented. Factor reconstruction and regression analysis are next. No asset-pricing conclusions are claimed yet.
 
-**Status:** Initial setup. The local environment has passed basic regression, HAC standard-error, and chart-rendering checks. Data ingestion and the replication analysis have not yet been implemented; no empirical results are claimed.
+## Research brief
 
-## Scope
+This is an equity-focused replication of Fama and French (1993), *Common risk factors in the returns on stocks and bonds*. The working hypothesis is that FF3 reduces pricing errors and improves explanatory power relative to CAPM for 25 value-weighted portfolios formed from five size quintiles crossed with five book-to-market quintiles. This is a hypothesis to test, not a result to assume.
 
-- Compare CAPM and Fama-French three-factor time-series regressions for the 25 value-weighted size/book-to-market portfolios.
-- Reconstruct SMB and HML from the six published size/book-to-market portfolio return series and compare them with the published factors.
-- Analyze the original July 1963-December 1991 sample, then extend through the latest common month available when data are downloaded.
-- Document differences caused by data revisions, vintage, rounding, and construction methodology.
+The original target sample is **July 1963-December 1991**. A separately labeled extension will use later data through the latest common month in the downloaded files. Reconstructing SMB and HML from six published portfolio series is included; rebuilding portfolios from individual CRSP/Compustat records and reproducing the paper's bond/TERM/DEF tests are outside scope.
 
-This is an equity-focused replication, not a replication of every stock-and-bond test in the paper. Constructing portfolios from individual CRSP/Compustat company records and reproducing TERM/DEF bond tests are outside the initial scope.
+- **Mkt-RF:** market return minus the one-month risk-free return.
+- **SMB:** the average of the three small portfolios minus the average of the three big portfolios.
+- **HML:** the average of the two high-book-to-market portfolios minus the average of the two low-book-to-market portfolios.
+- **RF:** the monthly risk-free return, used to construct test-portfolio excess returns.
 
-## Data and references
+```text
+SMB = (Small Value + Small Neutral + Small Growth)/3
+    - (Big Value + Big Neutral + Big Growth)/3
+HML = (Small Value + Big Value)/2 - (Small Growth + Big Growth)/2
 
-- [Kenneth French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html): monthly Fama/French three factors, 25 portfolios formed on size and book-to-market (5 x 5), and six portfolios formed on size and book-to-market (2 x 3).
-- [Fama and French (1993)](https://doi.org/10.1016/0304-405X(93)90023-5), Journal of Financial Economics, 33(1), 3-56.
-- Project planning reference: *Fama-French Three-Factor Replication Project* (September 2026); maintained separately from this repository.
+CAPM: Ri - RF = alpha_i + beta_i*(RM - RF) + error_i
+FF3:  Ri - RF = alpha_i + beta_i*(RM - RF) + s_i*SMB + h_i*HML + error_i
+```
 
-Preserve original downloads and record each source URL, retrieval date, data vintage, weighting convention, and sample coverage. The guide flags the French library's January 2025 transition from CRSP FIZ to CIZ as a potential source of differences from historical results. Current downloads must not be assumed to reproduce the original publication exactly. Review redistribution terms before publishing source data or PDFs.
+Compare identical observations using alphas, adjusted R-squared, and residual volatility; report conventional OLS inference and HAC robustness checks. Individual significant-alpha counts are not a joint model test. Investigate discrepancies rather than changing methods to force agreement.
 
-## Setup (Windows PowerShell)
+## Data provenance
 
-The initial environment uses 64-bit Python 3.14.7. Direct package versions are recorded in `requirements.txt`; transitive dependencies are not fully locked.
+All three files were downloaded **2026-10-06** (the previously recorded October 6 download date). Their headers identify the **202608 CRSP database**. They are current-library downloads, not historical archive vintages selected to reproduce 1993 numbers exactly. Monthly coverage is July 1926-August 2026, 1,202 observations in each file.
 
-Run the following from the repository folder for a new checkout:
+| Dataset | Source download | Selected data |
+|---|---|---|
+| Six size/value portfolios | [6_Portfolios_2x3_CSV.zip](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/6_Portfolios_2x3_CSV.zip) | Monthly value-weighted returns |
+| 25 size/value portfolios | [25_Portfolios_5x5_CSV.zip](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_5x5_CSV.zip) | Monthly value-weighted returns |
+| Three factors and RF | [F-F_Research_Data_Factors_CSV.zip](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip) | Monthly Mkt-RF, SMB, HML, RF |
+
+Consult the [Kenneth French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) for construction details. Original ZIP files are retained at the repository root; extracted source files are preserved in `data/raw/`. The project guide flags the January 2025 FIZ-to-CIZ transition; data revisions and construction changes mean modern files need not match original published estimates. Review redistribution terms before publishing source files or PDFs.
+
+## Setup and execution
+
+Verified local environment: 64-bit Python 3.14.7. `requirements.txt` pins direct dependencies; it is not a complete transitive lockfile.
+
+From the repository folder in Windows PowerShell:
 
 ```powershell
 py -3.14 -m venv .venv
@@ -36,54 +51,73 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-If `.venv` already exists, skip its creation. In VS Code, select `.venv\Scripts\python.exe` using **Python: Select Interpreter**, and select the same environment in the notebook's **Select Kernel** menu. Environment activation is not required for the explicit commands above.
+Skip environment creation if `.venv` already exists. Select that interpreter and notebook kernel in VS Code. Run `notebooks/01_data_validation.ipynb` from top to bottom with the project root or `notebooks/` as the working directory. It reads the local raw files and regenerates the cleaned CSVs and cumulative-factor figure. Automated downloading and a one-command full research pipeline are not implemented yet.
 
-The full analysis execution command will be documented once the pipeline exists. The current `pythontest.py` and `testnotes.ipynb` are practice files, not replication outputs.
+## Completed validation
 
-## Planned methodology
+- Select the monthly value-weighted tables, excluding annual and equal-weighted sections.
+- Replace -99.99/-999 missing codes, require numeric returns, convert YYYYMM to month-end dates, and divide percentages by 100.
+- Report coverage, duplicate/skipped dates, missing returns, means, monthly volatility, quartiles, and correlations.
+- Check original portfolio labels and ordering against the expected 2x3 and 5x5 layouts, then standardize cleaned headers to MEi BMj; display the mappings.
+- Plot each dataset's latest 12 months and full-history compounded Mkt-RF, SMB, and HML indices.
+- Outer-join onto a complete monthly calendar, preserving missing observations as nulls; verify the exported file reloads correctly.
 
-1. Download and retain the untouched monthly return files.
-2. Parse dates; identify missing-value codes; convert percentage returns to decimals; align observations across datasets.
-3. Validate date coverage, duplicates, weighting conventions, portfolio order, and summary statistics.
-4. Subtract the monthly risk-free return from each test portfolio's return. The published market factor is already an excess return; do not subtract RF from it again.
-5. Estimate CAPM and FF3 on identical observations, including an intercept. Report conventional OLS inference and HAC standard errors as a robustness check.
-6. Compare alphas, adjusted R-squared, residual volatility, and factor exposures. Distinguish individual alpha tests from a joint test; counting significant alphas is not a joint model test.
-7. Validate factor reconstruction and compare selected historical results before extending the sample.
+Current combined output has **1,202 rows and 35 return columns**, with aligned endpoints, no duplicate dates, and no missing dates or return cells. CSVs use six decimal places, preserving the current source precision after percent-to-decimal conversion.
 
-For each portfolio i:
+## Standalone input for subsequent notebooks
 
-```text
-CAPM: Ri - RF = alpha_i + beta_i * (RM - RF) + error_i
-FF3:  Ri - RF = alpha_i + beta_i * (RM - RF) + s_i * SMB + h_i * HML + error_i
+`data/processed/ff3_combined_monthly.csv` contains month-end `Date` labels and decimal returns:
+
+| Prefix | Columns | Meaning |
+|---|---:|---|
+| `six__` | 6 | Factor-building portfolio total returns |
+| `twenty_five__` | 25 | Test-portfolio total returns |
+| `factor__` | 4 | Published Mkt-RF, SMB, HML, RF |
+
+Cleaned portfolio headers use `MEi BMj`. Raw file headers are preserved. Token mappings are:
+
+| Original token | Six portfolios (2x3) | 25 portfolios (5x5) |
+|---|---|---|
+| SMALL | ME1 | ME1 |
+| BIG | ME2 | ME5 |
+| LoBM | BM1 | BM1 |
+| HiBM | BM3 | BM5 |
+
+For example, `SMALL LoBM` becomes `ME1 BM1`; `BIG HiBM` becomes `ME2 BM3` or `ME5 BM5`. Numbered tokens remain unchanged, as do values and column order. Combined names include the source prefix, such as `six__ME1 BM1` and `twenty_five__ME1 BM1`.
+
+In the six-portfolio table `ME2 BM2` means big/neutral; in the 25-portfolio table it means size quintile 2/book-to-market quintile 2. Preserve prefixes and use names rather than assuming interchangeable column positions. The 5x5 order is size first, then book-to-market within each size quintile.
+
+Load in a fresh notebook (with `project_root` pointing at this repository):
+
+```python
+import pandas as pd
+combined = pd.read_csv(
+    project_root / "data/processed/ff3_combined_monthly.csv",
+    index_col="Date", parse_dates=["Date"],
+)
 ```
 
-Using returns on the six factor-building portfolios:
+No in-memory variables from notebook 01 are needed. Subtract RF from test-portfolio returns later; do not subtract it again from Mkt-RF, SMB, or HML.
 
-```text
-SMB = (Small Value + Small Neutral + Small Growth) / 3
-    - (Big Value + Big Neutral + Big Growth) / 3
-HML = (Small Value + Big Value) / 2
-    - (Small Growth + Big Growth) / 2
-```
+## Cumulative chart convention
 
-## Planned organization and outputs
+The full-history charts use `product(1 + factor_return) - 1`, including a zero baseline before the first month. These are descriptive compounded factor-return indices. Mkt-RF is not the raw market total return, and its compounded index is not exactly cumulative market wealth minus bill wealth. SMB/HML are zero-net-investment spreads; compounding them imposes a normalization/rebalancing convention and does not by itself define a funded, implementable wealth path. Financing, margin, transaction costs, and shorting costs are not modeled.
 
-```text
-requirements.txt
-README.md
-data/raw/          Original downloads and provenance
-data/processed/    Cleaned datasets
-notebooks/         Validation, factor reconstruction, and regression analysis
-src/               Reusable data and model functions
-tests/             Data and calculation checks
-figures/           Charts and heatmaps
-report/            Research report
-```
+![Full-history compounded factor-return indices](figures/cumulative_factor_returns.png)
 
-These folders describe the intended structure and have not all been created yet.
+## Project organization and next work
 
-Expected outputs include summary statistics, CAPM/FF3 regression tables, alpha and loading heatmaps, factor-reconstruction checks, historical comparisons, and subperiod or rolling analysis.
+- `notebooks/01_data_validation.ipynb`: implemented loading, cleaning, checks, plots, and exports.
+- `notebooks/02_factor_construction.ipynb`: next; reconstruct SMB/HML and reconcile with published factors.
+- `notebooks/03_regressions.ipynb`: planned CAPM/FF3 analysis, historical comparisons, and extensions.
+- `data/raw/`, `data/processed/`: untouched inputs and generated tables.
+- `figures/`, `report/`: charts and the eventual research report.
+- `src/`, `tests/`: reserved for reusable modules and automated tests as the project develops; shared functions currently live in notebook 01.
+- `testnotes.ipynb`, `pythontest.py`: practice files, not replication outputs.
 
-## Interpretation and limitations
+Remaining deliverables include factor-reconstruction diagnostics, regression tables, alpha/loading heatmaps, comparisons with published results, and subperiod or rolling analysis. Statistical fit alone does not establish an economic risk mechanism. Distinguish significance from economic magnitude, and historical replication from new extensions.
 
-Statistical fit does not prove that SMB and HML represent specific economic risks. Separate statistical significance from economic magnitude, and replication results from post-publication extensions. Report discrepancies and unsuccessful checks openly rather than adjusting the analysis to force agreement with the paper.
+## References
+
+- [Fama and French (1993), Journal of Financial Economics 33(1), 3-56](https://doi.org/10.1016/0304-405X(93)90023-5).
+- *Fama-French Three-Factor Replication Project* (September 2026), local planning guide maintained separately from this repository.
