@@ -2,7 +2,7 @@
 
 Does adding size and value factors to the market factor explain average returns across diversified US equity portfolios better than the CAPM?
 
-**Status (2026-10-12):** Data ingestion, cleaning, validation, monthly plots, full-history cumulative factor plots, and the combined monthly export are implemented. Factor reconstruction and regression analysis are next. No asset-pricing conclusions are claimed yet.
+**Status (2026-10-12):** Data ingestion, cleaning, validation, monthly plots, full-history cumulative factor plots, and the combined monthly export are implemented. Factor reconstruction validation and 25-portfolio excess-return export are implemented; regression analysis is next. No asset-pricing conclusions are claimed yet.
 
 ## Research brief
 
@@ -108,7 +108,7 @@ The full-history charts use `product(1 + factor_return) - 1`, including a zero b
 ## Project organization and next work
 
 - `notebooks/01_data_validation.ipynb`: implemented loading, cleaning, checks, plots, and exports.
-- `notebooks/02_factor_construction.ipynb`: next; reconstruct SMB/HML and reconcile with published factors.
+- `notebooks/02_factor_construction.ipynb`: reconstruct and validate SMB/HML, then create and verify 25-portfolio excess returns.
 - `notebooks/03_regressions.ipynb`: planned CAPM/FF3 analysis, historical comparisons, and extensions.
 - `data/raw/`, `data/processed/`: untouched inputs and generated tables.
 - `figures/`, `report/`: charts and the eventual research report.
@@ -121,3 +121,7 @@ Remaining deliverables include factor-reconstruction diagnostics, regression tab
 
 - [Fama and French (1993), Journal of Financial Economics 33(1), 3-56](https://doi.org/10.1016/0304-405X(93)90023-5).
 - *Fama-French Three-Factor Replication Project* (September 2026), local planning guide maintained separately from this repository.
+
+## Excess-return input for regressions
+
+Run notebook 02 after notebook 01. It exports `data/processed/25_portfolios_monthly_excess.csv`: month-end Date plus 25 MEi BMj columns, in decimals. These returns already have RF subtracted. Notebook 03 should load this file alongside published factors from the combined CSV, verify matching dates, and not subtract RF again. Missing portfolio returns or missing RF propagate to null excess returns. Original total returns remain in the combined file.
