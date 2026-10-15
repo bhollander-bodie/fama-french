@@ -1,0 +1,7 @@
+metric,CAPM,FF3
+Mean absolute alpha (pp/month),0.25690974895319363,0.09374119179854151
+Maximum absolute alpha (pp/month),0.53812909808742,0.36769108109036996
+Average adjusted R-squared,0.7937305926256244,0.9335976343720966
+Average residual volatility (pp/month),2.56734364611232,1.3996344848102662
+Significant alphas: OLS p < 0.05,10.0,3.0
+Significant alphas: HAC p < 0.05,10.0,3.0
