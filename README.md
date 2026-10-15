@@ -2,7 +2,7 @@
 
 Does adding size and value factors to the market factor explain average returns across diversified US equity portfolios better than the CAPM?
 
-**Status (2026-10-12):** Data ingestion, cleaning, validation, monthly plots, full-history cumulative factor plots, and the combined monthly export are implemented. Factor reconstruction validation and 25-portfolio excess-return export are implemented; regression analysis is next. No asset-pricing conclusions are claimed yet.
+**Status (2026-10-15):** Data preparation, factor validation, historical CAPM/FF3 regressions, HAC robustness checks, and the initial model comparison are implemented. Reusable helpers now live in `src/`; notebooks 01-04 retain the workflow, settings, and interpretation. Published-coefficient comparisons and time-period extensions remain to be completed.
 
 ## Research brief
 
@@ -109,13 +109,18 @@ The full-history charts use `product(1 + factor_return) - 1`, including a zero b
 
 - `notebooks/01_data_validation.ipynb`: implemented loading, cleaning, checks, plots, and exports.
 - `notebooks/02_factor_construction.ipynb`: reconstruct and validate SMB/HML, then create and verify 25-portfolio excess returns.
-- `notebooks/03_regressions.ipynb`: planned CAPM/FF3 analysis, historical comparisons, and extensions.
+- `notebooks/03_regressions.ipynb`: historical CAPM/FF3 estimation, tables, plots, exports, and HAC checks.
+- `notebooks/03_regressions_old.ipynb`: preserved implementation used for the numerical comparison check.
+- `notebooks/04_analysis_interpretation.ipynb`: model comparison and TODO sections for published results and time-period extensions.
 - `data/raw/`, `data/processed/`: untouched inputs and generated tables.
 - `figures/`, `report/`: charts and the eventual research report.
-- `src/`, `tests/`: reserved for reusable modules and automated tests as the project develops; shared functions currently live in notebook 01.
+- `src/data.py`: reusable CSV parsing, cleaning, date/column validation, and label standardization.
+- `src/models.py`: reusable regression estimation and regression table/display/export functions.
+- `src/plots.py`: parameterized regression heatmaps and single-factor scatter plots.
+- `tests/`: automated checks as the project develops; notebook validation and original-regression checks remain active.
 - `testnotes.ipynb`, `pythontest.py`: practice files, not replication outputs.
 
-Remaining deliverables include factor-reconstruction diagnostics, regression tables, alpha/loading heatmaps, comparisons with published results, and subperiod or rolling analysis. Statistical fit alone does not establish an economic risk mechanism. Distinguish significance from economic magnitude, and historical replication from new extensions.
+Remaining deliverables include comparisons with published results, further economic interpretation, and subperiod or rolling analysis. Statistical fit alone does not establish an economic risk mechanism. Distinguish significance from economic magnitude, and historical replication from new extensions.
 
 ## References
 
@@ -125,3 +130,23 @@ Remaining deliverables include factor-reconstruction diagnostics, regression tab
 ## Excess-return input for regressions
 
 Run notebook 02 after notebook 01. It exports `data/processed/25_portfolios_monthly_excess.csv`: month-end Date plus 25 MEi BMj columns, in decimals. These returns already have RF subtracted. Notebook 03 should load this file alongside published factors from the combined CSV, verify matching dates, and not subtract RF again. Missing portfolio returns or missing RF propagate to null excess returns. Original total returns remain in the combined file.
+
+
+## Shared helpers and execution
+
+Run notebooks 01, 02, 03, and 04 in order, each from a fresh kernel. Their setup cells support launching from the repository root or the `notebooks` directory; no extra package installation is needed. Restart the kernel after editing shared modules so Python reloads their definitions.
+
+The regression function receives data explicitly, with no notebook globals:
+
+```python
+from src.models import run_regressions
+
+run = run_regressions(
+    "1963-07-31", "1991-12-31", ["Mkt-RF", "SMB", "HML"],
+    excess=excess, factors=factors,
+)
+```
+
+Notebook 03 uses `functools.partial` to bind `excess` and `factors`, retaining the convenient three-argument calls. Results include coefficient statistics, fitted returns, residuals, model objects, and sample information. Future timeframe experiments belong in notebook 04 and can import the same helpers. One-off analysis stays visible in notebook cells: factor reconstruction formulas, RF subtraction, date alignment, HAC workflow, summary calculations, and analysis-specific plots. Functions are extracted when they are reusable or were already meaningful helpers, not merely to shorten a cell.
+
+Output locations are unchanged. Notebook 03 still exports to `results/regression_function_comparison/`; notebook 04 reads those files and exports its summaries to `results/analysis/`. The refactor was checked by executing the pre-refactor and refactored notebooks: all 173 CSV/PNG exports were byte-identical, all 66 displayed tables/figures matched, and regression estimates still matched the preserved original implementation.
