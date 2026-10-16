@@ -1,0 +1,2 @@
+start,end,nobs,return_units,std_ddof,t_null,inference,df,scope
+1992-01-31,2026-08-31,416,monthly decimal,1,mean excess return = 0,conventional one-sample t,415,post-original-sample extension

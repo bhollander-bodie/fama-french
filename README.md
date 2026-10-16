@@ -111,7 +111,8 @@ The full-history charts use `product(1 + factor_return) - 1`, including a zero b
 - `notebooks/02_factor_construction.ipynb`: reconstruct and validate SMB/HML, then create and verify 25-portfolio excess returns.
 - `notebooks/03_regressions.ipynb`: historical CAPM/FF3 estimation, tables, plots, exports, and HAC checks.
 - `notebooks/03_regressions_old.ipynb`: preserved implementation used for the numerical comparison check.
-- `notebooks/04_analysis_interpretation.ipynb`: model comparison and TODO sections for published results and time-period extensions.
+- `notebooks/04_analysis_interpretation.ipynb`: historical model comparison and a TODO for comparison with published results.
+- `notebooks/05_extensions.ipynb`: TODOs for extended samples, subperiod comparisons, and rolling analysis.
 - `data/raw/`, `data/processed/`: untouched inputs and generated tables.
 - `figures/`, `report/`: charts and the eventual research report.
 - `src/data.py`: reusable CSV parsing, cleaning, date/column validation, and label standardization.
@@ -147,6 +148,6 @@ run = run_regressions(
 )
 ```
 
-Notebook 03 uses `functools.partial` to bind `excess` and `factors`, retaining the convenient three-argument calls. Results include coefficient statistics, fitted returns, residuals, model objects, and sample information. Future timeframe experiments belong in notebook 04 and can import the same helpers. One-off analysis stays visible in notebook cells: factor reconstruction formulas, RF subtraction, date alignment, HAC workflow, summary calculations, and analysis-specific plots. Functions are extracted when they are reusable or were already meaningful helpers, not merely to shorten a cell.
+Notebook 03 uses `functools.partial` to bind `excess` and `factors`, retaining the convenient three-argument calls. Results include coefficient statistics, fitted returns, residuals, model objects, and sample information. Future timeframe experiments belong in notebook 05 and can import the same helpers. One-off analysis stays visible in notebook cells: factor reconstruction formulas, RF subtraction, date alignment, HAC workflow, summary calculations, and analysis-specific plots. Functions are extracted when they are reusable or were already meaningful helpers, not merely to shorten a cell.
 
 Output locations are unchanged. Notebook 03 still exports to `results/regression_function_comparison/`; notebook 04 reads those files and exports its summaries to `results/analysis/`. The refactor was checked by executing the pre-refactor and refactored notebooks: all 173 CSV/PNG exports were byte-identical, all 66 displayed tables/figures matched, and regression estimates still matched the preserved original implementation.
