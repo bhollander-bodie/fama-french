@@ -145,3 +145,56 @@ def export_regression(run, tables, output_dir, prefix, model_label):
     })
     pd.DataFrame([metadata]).to_csv(output_dir / f"{prefix}_sample_metadata.csv", index=False)
     print("Saved results to:", output_dir)
+
+
+def estimate_hac_inference(models, maxlags=6):
+    """Return robust model objects and coefficient inference; no displays or exports.
+
+    Preserve the original OLS fits. Use Bartlett weights, covariance small-sample
+    correction, and Student-t inference. Market exposure tests 1; others test 0.
+    """
+    if not models:
+        raise ValueError("Supply at least one fitted regression.")
+    robust_models, rows = {}, []
+    labels = {"const": "alpha", "Mkt-RF": "market_beta", "SMB": "smb_beta", "HML": "hml_beta"}
+    for portfolio, fit in models.items():
+        dates = fit.model.data.row_labels
+        expected = pd.date_range(dates.min(), dates.max(), freq="ME")
+        if not dates.equals(expected):
+            raise ValueError("HAC requires consecutive chronological monthly observations.")
+        if not isinstance(maxlags, int) or not 0 <= maxlags < fit.nobs:
+            raise ValueError("maxlags must be an integer between 0 and nobs - 1.")
+        size_token, value_token = portfolio.split()
+        size, value = int(size_token.removeprefix("ME")), int(value_token.removeprefix("BM"))
+        coefficient_specs = [(name, labels.get(name, f"{name}_beta"), 1 if name == "Mkt-RF" else 0)
+                             for name in fit.model.exog_names]
+        robust = fit.get_robustcov_results(
+            cov_type="HAC", maxlags=maxlags, kernel="bartlett",
+            use_correction=True, use_t=True,
+        )
+        robust_models[portfolio] = robust
+        np.testing.assert_allclose(robust.params, fit.params, rtol=0, atol=0)
+        intervals = robust.conf_int(alpha=0.05)
+        for parameter, label, null in coefficient_specs:
+            if parameter not in fit.model.exog_names:
+                continue
+            j = fit.model.exog_names.index(parameter)
+            restriction = np.zeros(len(fit.params))
+            restriction[j] = 1
+            conventional_test = fit.t_test((restriction, null))
+            robust_test = robust.t_test((restriction, null))
+            rows.append({
+                "portfolio": portfolio, "size_quintile": size, "bm_quintile": value,
+                "coefficient": label, "null": null, "estimate": robust.params[j],
+                "ols_se": fit.bse.iloc[j], "hac_se": robust.bse[j],
+                "se_ratio": robust.bse[j] / fit.bse.iloc[j],
+                "ols_t": np.asarray(conventional_test.tvalue).item(),
+                "hac_t": np.asarray(robust_test.tvalue).item(),
+                "ols_p": np.asarray(conventional_test.pvalue).item(),
+                "hac_p": np.asarray(robust_test.pvalue).item(),
+                "hac_ci_lower": intervals[j, 0], "hac_ci_upper": intervals[j, 1],
+                "nobs": int(robust.nobs), "df_resid": robust.df_resid,
+                "maxlags": maxlags, "kernel": "bartlett",
+                "use_correction": True, "use_t": True,
+            })
+    return robust_models, pd.DataFrame(rows)
