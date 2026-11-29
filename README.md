@@ -51,7 +51,7 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-Skip environment creation if `.venv` already exists. Select that interpreter and notebook kernel in VS Code. Run `notebooks/01_data_validation.ipynb` from top to bottom with the project root or `notebooks/` as the working directory. It reads the local raw files and regenerates the cleaned CSVs and cumulative-factor figure. Automated downloading and a one-command full research pipeline are not implemented yet.
+Skip environment creation if `.venv` already exists. Select that interpreter and notebook kernel in VS Code. Run `notebooks/01_data_validation.ipynb` from top to bottom with the project root or `notebooks/` as the working directory. It reads the local raw files and regenerates the cleaned CSVs and cumulative-factor figure. Automated downloading is available via `scripts/download_french_data.py`; full notebook execution remains a separate step.
 
 ## Completed validation
 
@@ -151,3 +151,16 @@ run = run_regressions(
 Notebook 03 uses `functools.partial` to bind `excess` and `factors`, retaining the convenient three-argument calls. Results include coefficient statistics, fitted returns, residuals, model objects, and sample information. Future timeframe experiments belong in notebook 05 and can import the same helpers. One-off analysis stays visible in notebook cells: factor reconstruction formulas, RF subtraction, date alignment, HAC workflow, summary calculations, and analysis-specific plots. Functions are extracted when they are reusable or were already meaningful helpers, not merely to shorten a cell.
 
 Output locations are unchanged. Notebook 03 still exports to `results/regression_function_comparison/`; notebook 04 reads those files and exports its summaries to `results/analysis/`. The refactor was checked by executing the pre-refactor and refactored notebooks: all 173 CSV/PNG exports were byte-identical, all 66 displayed tables/figures matched, and regression estimates still matched the preserved original implementation.
+
+
+## Refresh source data
+
+From the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/download_french_data.py
+```
+
+This downloads the current monthly six-portfolio, 25-portfolio, and FF3 archives and runs the existing parsing/cleaning functions plus schema, date, finite-value, vintage, coverage, and factor-reconstruction checks. A successful download creates a dated directory under `data/raw/snapshots/` with a provenance manifest. Failed validation does not change the `latest.json` pointer. Original raw files and all processed/results files remain untouched by the downloader.
+
+In notebook 01, set `RAW_SNAPSHOT` to `"latest"` or the printed snapshot ID, then run notebook 01 and notebook 02 to refresh the processed tables. Pin an explicit snapshot ID for reproducibility. Running those notebooks replaces their standard generated exports; commit your current analysis before intentionally switching vintages. The historical and extension regression dates remain explicit settings. Download time, CRSP vintage, and latest observation month are recorded separately.

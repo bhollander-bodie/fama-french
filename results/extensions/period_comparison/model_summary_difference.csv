@@ -1,0 +1,3 @@
+model,nobs,mean_absolute_alpha_pp,max_absolute_alpha_pp,average_adjusted_r_squared,average_residual_volatility_pp,significant_alphas_OLS,significant_alphas_HAC
+CAPM,74,-0.08432907466772846,0.20121362238109064,-0.10696393178061392,0.6325044956681394,-8,-9
+FF3,74,0.022143516857230275,0.19334391233499665,-0.03976790165830324,0.41890997916190265,2,2

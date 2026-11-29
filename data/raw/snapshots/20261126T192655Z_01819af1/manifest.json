@@ -1,0 +1,54 @@
+{
+  "datasets": {
+    "six": {
+      "vintage": "202609",
+      "header": "This file was created using the 202609 CRSP database.",
+      "months": 1203,
+      "start": "1926-07-31",
+      "end": "2026-09-30",
+      "csv_sha256": "9143237ccc1147f494ac801ad3cf8c7645058a2f48c2d32dce37e2edefd43ce4"
+    },
+    "twenty_five": {
+      "vintage": "202609",
+      "header": "This file was created using the 202609 CRSP database.",
+      "months": 1203,
+      "start": "1926-07-31",
+      "end": "2026-09-30",
+      "csv_sha256": "9b415bb1041a4f619a6ee43aa3aaaf4cf86685f6e2998a8c713150a0b19b776b"
+    },
+    "factor": {
+      "vintage": "202609",
+      "header": "This file was created using the 202609 CRSP database.",
+      "months": 1203,
+      "start": "1926-07-31",
+      "end": "2026-09-30",
+      "csv_sha256": "a3894d74d553cab812eabbe706bdbf443c97eb20b24b05e3e5f3ce47e46b90bb"
+    }
+  },
+  "latest_common_month": "2026-09-30",
+  "factor_max_absolute_difference": {
+    "SMB": 5.000000000000642e-05,
+    "HML": 5.000000000001531e-05
+  },
+  "snapshot_id": "20261126T192655Z_01819af1",
+  "sources": {
+    "six": {
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/6_Portfolios_2x3_CSV.zip",
+      "resolved_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/6_Portfolios_2x3_CSV.zip",
+      "downloaded_at_utc": "2026-11-26T19:26:55.639429+00:00",
+      "zip_sha256": "28d382168866a2f424bf32da868b08895c31c954cbad948f88606cd4ef73db58"
+    },
+    "twenty_five": {
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_5x5_CSV.zip",
+      "resolved_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_5x5_CSV.zip",
+      "downloaded_at_utc": "2026-11-26T19:26:55.982128+00:00",
+      "zip_sha256": "ec3a80f94edf98b730790e4fff4f30ed5f0a00494a665c20e15665f580e41557"
+    },
+    "factor": {
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+      "resolved_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+      "downloaded_at_utc": "2026-11-26T19:26:56.025034+00:00",
+      "zip_sha256": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618"
+    }
+  }
+}

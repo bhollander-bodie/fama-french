@@ -60,6 +60,9 @@ def run_regressions(start_date, end_date, factor_names, *, excess, factors):
                 statistic, pvalue = fit.tvalues[parameter], fit.pvalues[parameter]
             row.update({label: fit.params[parameter], f"{label}_se": fit.bse[parameter],
                         f"{label}_t": statistic, f"{label}_p": pvalue})
+        if "Mkt-RF" in X.columns:
+            row["market_beta_t_zero"] = fit.tvalues["Mkt-RF"]
+            row["market_beta_p_zero"] = fit.pvalues["Mkt-RF"]
         row.update(adjusted_r_squared=fit.rsquared_adj,
                    residual_volatility=np.sqrt(fit.mse_resid))
         rows.append(row)
@@ -69,6 +72,8 @@ def run_regressions(start_date, end_date, factor_names, *, excess, factors):
     columns = ["size_quintile", "bm_quintile", "nobs"]
     for suffix in ["", "_se", "_t", "_p"]:
         columns.extend(label + suffix for label in coefficient_labels)
+    if "Mkt-RF" in X.columns:
+        columns.extend(["market_beta_t_zero", "market_beta_p_zero"])
     results = results[columns + ["adjusted_r_squared", "residual_volatility"]]
     fitted = pd.DataFrame({name: fit.fittedvalues for name, fit in models.items()})
     residuals = pd.DataFrame({name: fit.resid for name, fit in models.items()})
@@ -83,6 +88,8 @@ def run_regressions(start_date, end_date, factor_names, *, excess, factors):
             "models": models, "data": data, "excluded_dates": excluded, "metadata": metadata}
 
 METRIC_LABELS = {
+    'market_beta_t_zero': 'Market beta t-statistic (H0: beta = 0)',
+    'market_beta_p_zero': 'Market beta p-value (two-sided H0: beta = 0)',
     'alpha': 'Alpha (monthly decimal return)',
     'market_beta': 'Market beta',
     'smb_beta': 'SMB beta',
@@ -132,6 +139,8 @@ def export_regression(run, tables, output_dir, prefix, model_label):
     meta = run["metadata"]
     coefficient_names = [c for c in run["results"].columns if c == "alpha" or c.endswith("_beta")]
     metadata = {f"{name}_null": 1 if name == "market_beta" else 0 for name in coefficient_names}
+    if "market_beta" in coefficient_names:
+        metadata["market_beta_zero_null"] = 0
     metadata.update({
         "test_alternative": "two-sided", "model": model_label,
         "inference": "Conventional OLS (nonrobust)",
@@ -198,3 +207,34 @@ def estimate_hac_inference(models, maxlags=6):
                 "use_correction": True, "use_t": True,
             })
     return robust_models, pd.DataFrame(rows)
+
+
+def market_beta_null_tests(models, robust_models=None):
+    """Both two-sided market-beta tests, using each fitted covariance and t distribution.
+
+    Return long-form rows keyed by portfolio, covariance and null. Reuse the
+    existing HAC fits so bandwidth and finite-sample conventions cannot drift.
+    """
+    rows = []
+    for portfolio, fit in models.items():
+        if "Mkt-RF" not in fit.model.exog_names:
+            continue
+        variants = {"OLS": fit}
+        if robust_models is not None:
+            variants["HAC"] = robust_models[portfolio]
+        j = fit.model.exog_names.index("Mkt-RF")
+        for covariance, fitted in variants.items():
+            restriction = np.zeros(len(fitted.params))
+            restriction[j] = 1
+            for null in (0, 1):
+                test = fitted.t_test((restriction, null))
+                rows.append({"portfolio": portfolio,
+                    "size_quintile": int(portfolio.split()[0][2:]),
+                    "bm_quintile": int(portfolio.split()[1][2:]),
+                    "covariance": covariance, "null": null,
+                    "market_beta": np.asarray(fitted.params)[j],
+                    "standard_error": np.asarray(fitted.bse)[j],
+                    "t_statistic": np.asarray(test.tvalue).item(),
+                    "p_value": np.asarray(test.pvalue).item(),
+                    "nobs": int(fitted.nobs), "df_resid": fitted.df_resid})
+    return pd.DataFrame(rows)

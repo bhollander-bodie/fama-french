@@ -1,2 +1,2 @@
-alpha_null,market_beta_null,test_alternative,model,inference,requested_start,requested_end,actual_start,actual_end,nobs,excluded_months,return_units,residual_volatility,sample_rule
-0,1,two-sided,CAPM with intercept,Conventional OLS (nonrobust),1963-07-31,1991-12-31,1963-07-31,1991-12-31,342,0,monthly decimal,sqrt(SSE/(n-2)),complete cases for all portfolios and selected model factors; comparison dates verified
+alpha_null,market_beta_null,market_beta_zero_null,test_alternative,model,inference,requested_start,requested_end,actual_start,actual_end,nobs,excluded_months,return_units,residual_volatility,sample_rule
+0,1,0,two-sided,CAPM with intercept,Conventional OLS (nonrobust),1963-07-31,1991-12-31,1963-07-31,1991-12-31,342,0,monthly decimal,sqrt(SSE/(n-2)),complete cases for all portfolios and selected model factors; comparison dates verified

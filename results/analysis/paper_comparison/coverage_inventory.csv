@@ -1,0 +1,75 @@
+notebook,output,data_points,status,reason
+02,excess_statistics.mean,25,direct,Table 2 (mean/std/t); 342 months and 341 mean-test df; standalone mean SE is not tabulated.
+02,excess_statistics.standard_deviation,25,direct,Table 2 (mean/std/t); 342 months and 341 mean-test df; standalone mean SE is not tabulated.
+02,excess_statistics.mean_t_statistic,25,direct,Table 2 (mean/std/t); 342 months and 341 mean-test df; standalone mean SE is not tabulated.
+02,excess_statistics.mean_standard_error,25,not published,Table 2 (mean/std/t); 342 months and 341 mean-test df; standalone mean SE is not tabulated.
+02,excess_statistics.nobs,25,sample metadata,Table 2 (mean/std/t); 342 months and 341 mean-test df; standalone mean SE is not tabulated.
+02,excess_statistics.df,25,sample metadata,Table 2 (mean/std/t); 342 months and 341 mean-test df; standalone mean SE is not tabulated.
+03,capm.nobs,25,sample metadata,"342 observations per regression; metadata, not a fitted coefficient."
+03,capm.alpha,25,direct,Tables 4/6/9a; repeated 5x5 tables and heatmaps counted once.
+03,capm.market_beta,25,direct,Tables 4/6/9a; repeated 5x5 tables and heatmaps counted once.
+03,capm.alpha_se,25,not published,Standalone coefficient p-values and SEs are not tabulated; do not infer exact values from rounded results.
+03,capm.market_beta_se,25,not published,Standalone coefficient p-values and SEs are not tabulated; do not infer exact values from rounded results.
+03,capm.alpha_t,25,direct,Tables 4/6/9a; repeated 5x5 tables and heatmaps counted once.
+03,capm.market_beta_t,25,not published,Unit-null test has no paper counterpart; the saved market_beta_t_zero is matched instead.
+03,capm.alpha_p,25,not published,Standalone coefficient p-values and SEs are not tabulated; do not infer exact values from rounded results.
+03,capm.market_beta_p,25,not published,Standalone coefficient p-values and SEs are not tabulated; do not infer exact values from rounded results.
+03,capm.market_beta_t_zero,25,direct,Tables 4/6/9a; repeated 5x5 tables and heatmaps counted once.
+03,capm.market_beta_p_zero,25,not published,Standalone coefficient p-values and SEs are not tabulated; do not infer exact values from rounded results.
+03,capm.adjusted_r_squared,25,direct,Tables 4/6/9a; repeated 5x5 tables and heatmaps counted once.
+03,capm.residual_volatility,25,direct,Tables 4/6/9a; repeated 5x5 tables and heatmaps counted once.
+03,capm.HAC.estimate,50,duplicate OLS view,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+03,capm.HAC.ols_se,50,duplicate OLS view,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+03,capm.HAC.ols_t,50,duplicate OLS view,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+03,capm.HAC.ols_p,50,duplicate OLS view,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+03,capm.HAC.hac_se,50,not published,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+03,capm.HAC.hac_t,50,not published,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+03,capm.HAC.hac_p,50,not published,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+03,capm.HAC.hac_ci_lower,50,not published,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+03,capm.HAC.hac_ci_upper,50,not published,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+03,capm.HAC.se_ratio,50,not published,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+03,ff3.nobs,25,sample metadata,"342 observations per regression; metadata, not a fitted coefficient."
+03,ff3.alpha,25,direct,Tables 4/6/9a; repeated 5x5 tables and heatmaps counted once.
+03,ff3.market_beta,25,direct,Tables 4/6/9a; repeated 5x5 tables and heatmaps counted once.
+03,ff3.smb_beta,25,direct,Tables 4/6/9a; repeated 5x5 tables and heatmaps counted once.
+03,ff3.hml_beta,25,direct,Tables 4/6/9a; repeated 5x5 tables and heatmaps counted once.
+03,ff3.alpha_se,25,not published,Standalone coefficient p-values and SEs are not tabulated; do not infer exact values from rounded results.
+03,ff3.market_beta_se,25,not published,Standalone coefficient p-values and SEs are not tabulated; do not infer exact values from rounded results.
+03,ff3.smb_beta_se,25,not published,Standalone coefficient p-values and SEs are not tabulated; do not infer exact values from rounded results.
+03,ff3.hml_beta_se,25,not published,Standalone coefficient p-values and SEs are not tabulated; do not infer exact values from rounded results.
+03,ff3.alpha_t,25,direct,Tables 4/6/9a; repeated 5x5 tables and heatmaps counted once.
+03,ff3.market_beta_t,25,not published,Unit-null test has no paper counterpart; the saved market_beta_t_zero is matched instead.
+03,ff3.smb_beta_t,25,direct,Tables 4/6/9a; repeated 5x5 tables and heatmaps counted once.
+03,ff3.hml_beta_t,25,direct,Tables 4/6/9a; repeated 5x5 tables and heatmaps counted once.
+03,ff3.alpha_p,25,not published,Standalone coefficient p-values and SEs are not tabulated; do not infer exact values from rounded results.
+03,ff3.market_beta_p,25,not published,Standalone coefficient p-values and SEs are not tabulated; do not infer exact values from rounded results.
+03,ff3.smb_beta_p,25,not published,Standalone coefficient p-values and SEs are not tabulated; do not infer exact values from rounded results.
+03,ff3.hml_beta_p,25,not published,Standalone coefficient p-values and SEs are not tabulated; do not infer exact values from rounded results.
+03,ff3.market_beta_t_zero,25,direct,Tables 4/6/9a; repeated 5x5 tables and heatmaps counted once.
+03,ff3.market_beta_p_zero,25,not published,Standalone coefficient p-values and SEs are not tabulated; do not infer exact values from rounded results.
+03,ff3.adjusted_r_squared,25,direct,Tables 4/6/9a; repeated 5x5 tables and heatmaps counted once.
+03,ff3.residual_volatility,25,direct,Tables 4/6/9a; repeated 5x5 tables and heatmaps counted once.
+03,ff3.HAC.estimate,100,duplicate OLS view,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+03,ff3.HAC.ols_se,100,duplicate OLS view,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+03,ff3.HAC.ols_t,100,duplicate OLS view,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+03,ff3.HAC.ols_p,100,duplicate OLS view,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+03,ff3.HAC.hac_se,100,not published,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+03,ff3.HAC.hac_t,100,not published,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+03,ff3.HAC.hac_p,100,not published,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+03,ff3.HAC.hac_ci_lower,100,not published,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+03,ff3.HAC.hac_ci_upper,100,not published,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+03,ff3.HAC.se_ratio,100,not published,OLS fields already audited above; paper does not report this six-lag HAC exercise.
+02,Monthly excess returns and compounded-excess plots,30075,not published,Paper does not publish the underlying monthly paths or compounded-excess indices.
+02,Six-portfolio/factor previews and reconstructed SMB/HML monthly comparisons,1203,not published,Paper does not publish these monthly observations or modern-file reconstruction discrepancies.
+02,"Reconstruction max/mean difference, correlation, rounding-bound and availability counts",12,not published,"These diagnose modern input files, not reported 1993 results."
+02,Missing-value counts and coverage diagnostics,52,not published,Modern full-history missingness is not a published result; historical sample metadata checked separately.
+03,Monthly fitted/residual returns and CAPM scatter coordinates,34200,not published,No corresponding monthly fitted/residual observations in the paper.
+03,"HAC rejection counts, changed decisions, bandwidth/CI settings",,not published,The paper does not report this HAC analysis.
+03,Old-versus-refactored implementation verification,,not published,"Software validation, not an empirical result in the paper."
+04,HAC significant-alpha count,2,not published,No comparable HAC counts; do not compare against the paper joint F-test.
+04,Mean absolute alpha (pp/month),2,derived from rounded paper tables,"Aggregate the same 25 published cells; counts use conventional t critical values, not joint F probabilities."
+04,Maximum absolute alpha (pp/month),2,derived from rounded paper tables,"Aggregate the same 25 published cells; counts use conventional t critical values, not joint F probabilities."
+04,Average adjusted R-squared,2,derived from rounded paper tables,"Aggregate the same 25 published cells; counts use conventional t critical values, not joint F probabilities."
+04,Average residual volatility (pp/month),2,derived from rounded paper tables,"Aggregate the same 25 published cells; counts use conventional t critical values, not joint F probabilities."
+04,Significant alphas: OLS p < 0.05,2,derived from rounded paper tables,"Aggregate the same 25 published cells; counts use conventional t critical values, not joint F probabilities."
+04,Largest-alpha signed value and portfolio identity,2,derived from rounded paper tables,Compare the maximum-absolute-alpha portfolio and its signed alpha for each model.
