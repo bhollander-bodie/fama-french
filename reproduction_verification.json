@@ -1,0 +1,22 @@
+{
+  "python": "3.14.7 (main, Sep  1 2026, 14:17:30) [MSC v.1944 64 bit (AMD64)]",
+  "snapshot": "20261126T192655Z_01819af1",
+  "completed": [
+    "01_data_validation",
+    "02_factor_construction",
+    "03_regressions",
+    "04_analysis_interpretation",
+    "05_extensions"
+  ],
+  "success": true,
+  "baseline_changed": [],
+  "new_csvs": [],
+  "elapsed_seconds": 353.78952130000107,
+  "verified_date": "2026-11-28",
+  "platform": "Windows x64",
+  "environment": "Fresh .venv-repro installed from requirements-lock.txt",
+  "tests_passed": 13,
+  "baseline_csv_count": 405,
+  "comparison": "CSV rows/columns/text/nulls preserved; numerical values rounded to 10 decimal places",
+  "lockfile_sha256": "45e93cc839a73abf09d66920e045004c38343fb83748003118353e4cfc5ea20a"
+}

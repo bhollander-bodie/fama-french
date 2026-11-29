@@ -34,3 +34,7 @@ dist/
 
 # Raw data, notebooks, figures, and reports are intentionally not ignored.
 # Review notebook outputs and downloaded-file redistribution terms before publishing.
+
+# Disposable reproduction environment and execution diagnostics
+.venv-repro/
+.reproduction/

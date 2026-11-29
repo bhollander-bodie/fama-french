@@ -9,3 +9,6 @@ seaborn==0.13.2
 requests==2.34.2
 ipykernel==7.3.0
 pytest==9.1.1
+
+# Direct dependency of the repository notebook runner.
+jupyter_client==8.10.0
