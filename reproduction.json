@@ -1,0 +1,17 @@
+{
+  "snapshot_id": "20261126T192655Z_01819af1",
+  "python": "3.14.7",
+  "analysis_start": "1963-07-31",
+  "historical_end": "1991-12-31",
+  "analysis_end": "2026-08-31",
+  "input_sha256": {
+    "data/raw/snapshots/20261126T192655Z_01819af1/25_Portfolios_5x5_CSV.zip": "ec3a80f94edf98b730790e4fff4f30ed5f0a00494a665c20e15665f580e41557",
+    "data/raw/snapshots/20261126T192655Z_01819af1/6_Portfolios_2x3_CSV.zip": "28d382168866a2f424bf32da868b08895c31c954cbad948f88606cd4ef73db58",
+    "data/raw/snapshots/20261126T192655Z_01819af1/F-F_Research_Data_Factors_CSV.zip": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618",
+    "data/raw/snapshots/20261126T192655Z_01819af1/manifest.json": "89ba0169ed769f8bd257d9550f3ac10d181154eb3e7cbec0e1d9a4a8551bc2b2",
+    "data/raw/snapshots/20261126T192655Z_01819af1/25_Portfolios_5x5/25_Portfolios_5x5.csv": "9b415bb1041a4f619a6ee43aa3aaaf4cf86685f6e2998a8c713150a0b19b776b",
+    "data/raw/snapshots/20261126T192655Z_01819af1/6_Portfolios_2x3/6_Portfolios_2x3.csv": "9143237ccc1147f494ac801ad3cf8c7645058a2f48c2d32dce37e2edefd43ce4",
+    "data/raw/snapshots/20261126T192655Z_01819af1/F-F_Research_Data_Factors/F-F_Research_Data_Factors.csv": "a3894d74d553cab812eabbe706bdbf443c97eb20b24b05e3e5f3ce47e46b90bb",
+    "FF3_paper_figures.csv": "a2b33c6c858257d6b3435d8204c672bdfe259bc6bbb6af9f439bc3781eacac9a"
+  }
+}
