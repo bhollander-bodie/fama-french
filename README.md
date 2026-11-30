@@ -255,6 +255,8 @@ The comparison checks all pre-existing CSVs under `data/processed/` and `results
 
 On November 28, 2026, a fresh Windows/Python 3.14.7 environment installed from `requirements-lock.txt` passed all **13 tests** and executed all five notebooks, including 639 rolling windows. All **405 baseline CSVs** matched under the documented ten-decimal comparison; no new CSV paths appeared. The pipeline took approximately six minutes on this machine, excluding dependency installation. See `reproduction_verification.json` for the recorded result. This verifies the stated environment, not every operating system or future dependency release.
 
+The final rerun on November 29, 2026, using that locked environment and fresh kernels, again passed all **13 tests**, executed all five notebooks and 639 rolling windows, and reproduced all **405 CSVs** with no changed or additional CSV paths. This run includes the completed interpretation and removal of the temporary refactor verification. The recorded result identifies the tested commit.
+
 
 ## Analysis endpoint versus data vintage
 
