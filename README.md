@@ -151,7 +151,6 @@ The [full-history factor chart](figures/cumulative_factor_returns.png) is genera
 - `src/models.py`: reusable regression estimation and regression table/display/export functions.
 - `src/plots.py`: parameterized regression heatmaps and single-factor scatter plots.
 - `tests/`: 13 automated tests, supplemented by notebook data and regression validation.
-- `testnotes.ipynb`, `pythontest.py`: practice files, not replication outputs.
 
 The notebook study is the current deliverable. A standalone PDF report and presentation can be added later; neither is required to run or read the analysis.
 
@@ -246,17 +245,18 @@ The comparison checks all pre-existing CSVs under `data/processed/` and `results
 
 ## Repository maintenance decisions
 
-- Keep practice files (`testnotes.ipynb`, `pythontest.py`) as clearly identified learning artifacts; the reproduction command does not execute them.
-- Keep raw snapshots and generated results for auditability. Refreshing data is a separate deliberate operation; update the pinned snapshot, hashes, and baseline together when adopting a new vintage.
-- Ignore disposable environments, test temporary files, and execution diagnostics. No source datasets or historical results are deleted by this cleanup.
+- Keep the pinned raw snapshot and current generated results for auditability. Refreshing data is a separate deliberate operation; update the pinned snapshot, hashes, and baseline together when adopting a new vintage.
+- Ignore disposable environments, test temporary files, and execution diagnostics. The redundant download snapshot and obsolete pre-refactor exports have been removed; original archival inputs and the pinned snapshot remain.
 - The repository runner replaces the external ad hoc execution scripts used during development; no personal absolute paths are needed to run it.
 
 ## Reproduction verification
 
-On November 28, 2026, a fresh Windows/Python 3.14.7 environment installed from `requirements-lock.txt` passed all **13 tests** and executed all five notebooks, including 639 rolling windows. All **405 baseline CSVs** matched under the documented ten-decimal comparison; no new CSV paths appeared. The pipeline took approximately six minutes on this machine, excluding dependency installation. See `reproduction_verification.json` for the recorded result. This verifies the stated environment, not every operating system or future dependency release.
+On November 28, 2026, a fresh Windows/Python 3.14.7 environment installed from `requirements-lock.txt` passed all **13 tests** and executed all five notebooks, including 639 rolling windows. All **405 baseline CSVs** matched under the documented ten-decimal comparison; no new CSV paths appeared. The pipeline took approximately six minutes on this machine, excluding dependency installation.  This verifies the stated environment, not every operating system or future dependency release.
 
-The final rerun on November 29, 2026, using that locked environment and fresh kernels, again passed all **13 tests**, executed all five notebooks and 639 rolling windows, and reproduced all **405 CSVs** with no changed or additional CSV paths. This run includes the completed interpretation and removal of the temporary refactor verification. The recorded result identifies the tested commit.
+The final rerun on November 29, 2026, using that locked environment and fresh kernels, again passed all **13 tests**, executed all five notebooks and 639 rolling windows, and reproduced all **405 CSVs** with no changed or additional CSV paths. This run includes the completed interpretation and removal of the temporary refactor verification.
 
+
+On November 30, 2026, publication cleanup removed 109 obsolete files, including 94 legacy CSV exports. The retained CSV signatures were unchanged. A complete rerun passed all **13 tests**, all five notebooks and 639 rolling windows, and reproduced the reduced **311-CSV baseline**, with no changed or new CSV paths. The pinned source snapshot and original archival inputs remain intact. See [reproduction_verification.json](reproduction_verification.json) for the current verification record.
 
 ## Analysis endpoint versus data vintage
 

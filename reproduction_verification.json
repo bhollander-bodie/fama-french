@@ -11,14 +11,19 @@
   "success": true,
   "baseline_changed": [],
   "new_csvs": [],
-  "elapsed_seconds": 336.2011700000148,
-  "verified_date": "2026-11-29",
+  "elapsed_seconds": 346.91653339983895,
+  "verified_date": "2026-11-30",
   "platform": "Windows x64",
-  "environment": "Existing .venv-repro installed from requirements-lock.txt; fresh kernels for final rerun",
+  "environment": "Existing .venv-repro installed from requirements-lock.txt; fresh kernels after artifact cleanup",
   "tests_passed": 13,
-  "baseline_csv_count": 405,
+  "baseline_csv_count": 311,
   "comparison": "CSV rows/columns/text/nulls preserved; numerical values rounded to 10 decimal places",
   "lockfile_sha256": "45e93cc839a73abf09d66920e045004c38343fb83748003118353e4cfc5ea20a",
-  "tested_commit": "6bb5271805680c2f28af8c50adf037ccc1f8daf5",
-  "previous_clean_install_verification_date": "2026-11-28"
+  "previous_clean_install_verification_date": "2026-11-28",
+  "cleanup": {
+    "removed_tracked_files": 109,
+    "removed_legacy_csvs": 94,
+    "previous_baseline_csv_count": 405,
+    "retained_csv_signatures_unchanged": true
+  }
 }
