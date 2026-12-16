@@ -27,6 +27,8 @@ Over rolling ten-year windows, FF3 has higher average adjusted R-squared and low
 
 ![Rolling ten-year model performance](report/model_performance.png)
 
+The [six portfolios used to build SMB and HML](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/six_portfolios.html) and the [25 test portfolios](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/tw_5_ports.html) sort the same stocks by size and book-to-market, so we shouldn't assume FF3 would improve fit as much for portfolios sorted by industry or momentum.
+
 These findings point toward questions about how risk dynamics or pricing accuracy may have shifted as the stock market has continued to evolve. Risk compensation and mispricing both offer plausible explanations; better statistical fit alone does not choose between them. The notebooks explore these hypotheses rather than claim to have settled them.
 
 ### How close is the replication?
@@ -74,7 +76,7 @@ Run the entire study with one command.
 
 **On a fresh checkout, the first run needs internet access.** It downloads the three archives directly from Dartmouth, validates them and keeps them in `data/raw/snapshots/`. Subsequent runs reuse the local files. No manual extraction or notebook edits are needed.
 
-The runner checks dependencies, runs the tests and executes notebooks 01–05 in fresh kernels. Allow several minutes for the 639 rolling regressions. Executed notebook copies and the run log go to `.reproduction/notebooks/` and `.reproduction/execution_report.json`. The notebooks and reference figures on GitHub retain the published results.
+The runner checks dependencies, runs the tests and executes notebooks 01–05 in fresh kernels. Allow several minutes for the regressions across 639 rolling windows. Executed notebook copies and the run log go to `.reproduction/notebooks/` and `.reproduction/execution_report.json`. The notebooks and reference figures on GitHub retain the published results.
 
 To work interactively, select the project environment as the VS Code kernel and run notebooks 01–05 in order. Notebook 01 uses the same download and cache logic as the runner. The remaining notebooks read local exports.
 
