@@ -1,0 +1,5 @@
+,nobs,nobs,mean_absolute_alpha_pp,mean_absolute_alpha_pp,max_absolute_alpha_pp,max_absolute_alpha_pp,average_adjusted_r_squared,average_adjusted_r_squared,average_residual_volatility_pp,average_residual_volatility_pp,significant_alphas_OLS,significant_alphas_OLS,significant_alphas_HAC,significant_alphas_HAC
+period,Original,Extension,Original,Extension,Original,Extension,Original,Extension,Original,Extension,Original,Extension,Original,Extension
+model,,,,,,,,,,,,,,
+CAPM,342,416,0.25690974895319885,0.1725806742854704,0.5381290980874294,0.73934272046852,0.7937305926256244,0.6867666608450105,2.5673436461123247,3.199848141780464,10,2,10,1
+FF3,342,416,0.0937411917985453,0.11588470865577558,0.36769108109037346,0.5610349934253701,0.9335976343720965,0.8938297327137933,1.3996344848102715,1.8185444639721742,3,5,3,5

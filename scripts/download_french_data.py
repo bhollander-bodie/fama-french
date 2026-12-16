@@ -12,4 +12,4 @@ if __name__ == "__main__":
     print("CRSP vintage:", report["datasets"]["factor"]["vintage"])
     print("Latest common monthly observation:", report["latest_common_month"])
     print("Factor maximum absolute differences:", report["factor_max_absolute_difference"])
-    print('To continue cleaning, set RAW_SNAPSHOT = "latest" (or this snapshot ID) in notebook 01, then run it.')
+    print(f"Run this snapshot with: python scripts/reproduce.py --snapshot {path.name}")

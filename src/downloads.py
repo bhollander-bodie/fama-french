@@ -129,7 +129,9 @@ def resolve_snapshot(raw_dir, selection=None):
     root = (raw_dir / "snapshots").resolve()
     if selection == "latest":
         selection = json.loads((root / "latest.json").read_text(encoding="utf-8"))["snapshot_id"]
+    if not isinstance(selection, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", selection):
+        raise ValueError("Invalid snapshot ID.")
     target = (root / selection).resolve()
-    if target.parent != root or not (target / "manifest.json").is_file():
+    if target.parent != root or target.name != selection or not (target / "manifest.json").is_file():
         raise ValueError("Select an existing snapshot ID inside data/raw/snapshots.")
     return target

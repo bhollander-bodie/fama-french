@@ -1,0 +1,51 @@
+model,portfolio,paper_alpha_t,paper_5pct_decision,replication_alpha_p,replication_reject,decision_changed
+CAPM,ME1 BM1,-0.9,do not reject,0.2545269585367738,False,False
+CAPM,ME1 BM2,0.73,do not reject,0.4472273964426044,False,False
+CAPM,ME1 BM3,1.54,do not reject,0.1456956552587593,False,False
+CAPM,ME1 BM4,2.19,reject,0.0191013405774052,True,False
+CAPM,ME1 BM5,2.53,reject,0.0086918563034193,True,False
+CAPM,ME2 BM1,-1.0,do not reject,0.2742857819942173,False,False
+CAPM,ME2 BM2,1.05,do not reject,0.3634768400559121,False,False
+CAPM,ME2 BM3,2.35,reject,0.0086431241516627,True,False
+CAPM,ME2 BM4,2.79,reject,0.0004990692710331,True,False
+CAPM,ME2 BM5,3.01,reject,0.0021776366233298,True,False
+CAPM,ME3 BM1,-1.12,do not reject,0.3697285604485303,False,False
+CAPM,ME3 BM2,1.25,do not reject,0.1370189003385098,False,False
+CAPM,ME3 BM3,1.82,do not reject,0.0271727013574035,True,True
+CAPM,ME3 BM4,3.2,reject,0.0002338124265258,True,False
+CAPM,ME3 BM5,3.19,reject,0.0021678727373707,True,False
+CAPM,ME4 BM1,-0.5,do not reject,0.6847016216715758,False,False
+CAPM,ME4 BM2,-1.5,do not reject,0.2970251080570789,False,False
+CAPM,ME4 BM3,1.2,do not reject,0.0516548653663995,False,False
+CAPM,ME4 BM4,2.91,reject,0.0006702341816928,True,False
+CAPM,ME4 BM5,3.71,reject,0.0031302442719859,True,False
+CAPM,ME5 BM1,-0.49,do not reject,0.6402306862376945,False,False
+CAPM,ME5 BM2,-0.95,do not reject,0.3854027066864323,False,False
+CAPM,ME5 BM3,-0.7,do not reject,0.9726285364458688,False,False
+CAPM,ME5 BM4,1.89,do not reject,0.1244766559613725,False,False
+CAPM,ME5 BM5,1.41,do not reject,0.2344771574651739,False,False
+FF3,ME1 BM1,-3.16,reject,0.0006829152352406,True,False
+FF3,ME1 BM2,-1.47,do not reject,0.2211964941696579,False,False
+FF3,ME1 BM3,-0.73,do not reject,0.4561554149624465,False,False
+FF3,ME1 BM4,0.22,do not reject,0.3147433485127776,False,False
+FF3,ME1 BM5,0.14,do not reject,0.3798394523968565,False,False
+FF3,ME2 BM1,-1.24,do not reject,0.0984723197127933,False,False
+FF3,ME2 BM2,-0.2,do not reject,0.6498564102033776,False,False
+FF3,ME2 BM3,1.04,do not reject,0.0519100700280469,False,False
+FF3,ME2 BM4,0.51,do not reject,0.021978102883532,True,True
+FF3,ME2 BM5,0.34,do not reject,0.3404019993226823,False,False
+FF3,ME3 BM1,-1.42,do not reject,0.62524718883988,False,False
+FF3,ME3 BM2,0.47,do not reject,0.4631520744667508,False,False
+FF3,ME3 BM3,-0.47,do not reject,0.7740591963299926,False,False
+FF3,ME3 BM4,0.71,do not reject,0.0779258387759805,False,False
+FF3,ME3 BM5,0.56,do not reject,0.5120339039461965,False,False
+FF3,ME4 BM1,1.07,do not reject,0.1236729980411972,False,False
+FF3,ME4 BM2,-2.65,reject,0.0651010190931979,False,True
+FF3,ME4 BM3,-0.99,do not reject,0.9540815857780712,False,False
+FF3,ME4 BM4,0.33,do not reject,0.2407131946214848,False,False
+FF3,ME4 BM5,1.24,do not reject,0.7081627106793931,False,False
+FF3,ME5 BM1,3.27,reject,0.0044850967592925,True,False
+FF3,ME5 BM2,-0.67,do not reject,0.6927098674402575,False,False
+FF3,ME5 BM3,-1.46,do not reject,0.5635865692346503,False,False
+FF3,ME5 BM4,-0.69,do not reject,0.4099180432863425,False,False
+FF3,ME5 BM5,-1.41,do not reject,0.1111372064992961,False,False

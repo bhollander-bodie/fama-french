@@ -1,0 +1,11 @@
+model,metric,paper_derived,replicated,difference,paper_rounding_lower,paper_rounding_upper,basis
+CAPM,Mean absolute alpha (pp/month),0.2604,0.25690974895319363,-0.003490251046806392,0.2554,0.2654,Derived from rounded tables 4/6/9a; not directly published.
+CAPM,Maximum absolute alpha (pp/month),0.57,0.53812909808742,-0.03187090191257991,0.565,0.575,Derived from rounded tables 4/6/9a; not directly published.
+CAPM,Average adjusted R-squared,0.7792,0.7937305926256244,0.014530592625624394,0.7742,0.7842,Derived from rounded tables 4/6/9a; not directly published.
+CAPM,Average residual volatility (pp/month),2.6664,2.56734364611232,-0.09905635388768008,2.6614,2.6713999999999998,Derived from rounded tables 4/6/9a; not directly published.
+CAPM,Significant alphas: OLS p < 0.05,9.0,10.0,1.0,9.0,9.0,Derived from rounded tables 4/6/9a; not directly published.
+FF3,Mean absolute alpha (pp/month),0.08839999999999999,0.09374119179854151,0.00534119179854152,0.08339999999999999,0.0934,Derived from rounded tables 4/6/9a; not directly published.
+FF3,Maximum absolute alpha (pp/month),0.34,0.36769108109036996,0.02769108109036994,0.335,0.34500000000000003,Derived from rounded tables 4/6/9a; not directly published.
+FF3,Average adjusted R-squared,0.9312,0.9335976343720966,0.002397634372096613,0.9262,0.9362,Derived from rounded tables 4/6/9a; not directly published.
+FF3,Average residual volatility (pp/month),1.4352,1.3996344848102662,-0.03556551518973383,1.4302000000000001,1.4402,Derived from rounded tables 4/6/9a; not directly published.
+FF3,Significant alphas: OLS p < 0.05,3.0,3.0,0.0,3.0,3.0,Derived from rounded tables 4/6/9a; not directly published.

@@ -1,29 +1,57 @@
 {
-  "python": "3.14.7 (main, Sep  1 2026, 14:17:30) [MSC v.1944 64 bit (AMD64)]",
-  "snapshot": "20261126T192655Z_01819af1",
-  "completed": [
-    "01_data_validation",
-    "02_factor_construction",
-    "03_regressions",
-    "04_analysis_interpretation",
-    "05_extensions"
-  ],
-  "success": true,
-  "baseline_changed": [],
-  "new_csvs": [],
-  "elapsed_seconds": 346.91653339983895,
-  "verified_date": "2026-11-30",
+  "verified_date": "2026-12-16",
   "platform": "Windows x64",
-  "environment": "Existing .venv-repro installed from requirements-lock.txt; fresh kernels after artifact cleanup",
-  "tests_passed": 13,
-  "baseline_csv_count": 311,
-  "comparison": "CSV rows/columns/text/nulls preserved; numerical values rounded to 10 decimal places",
+  "python": "3.14.7",
+  "environment": "Existing virtual environment installed from requirements-lock.txt. Each notebook ran in a fresh kernel.",
   "lockfile_sha256": "45e93cc839a73abf09d66920e045004c38343fb83748003118353e4cfc5ea20a",
   "previous_clean_install_verification_date": "2026-11-28",
-  "cleanup": {
-    "removed_tracked_files": 109,
-    "removed_legacy_csvs": 94,
-    "previous_baseline_csv_count": 405,
-    "retained_csv_signatures_unchanged": true
+  "analysis_end": "2026-08-31",
+  "reference": {
+    "inputs": {
+      "snapshot_id": "20261126T192655Z_01819af1",
+      "vintage": "202609",
+      "latest_common_month": "2026-09-30",
+      "analysis_end": "2026-08-31",
+      "pinned": true,
+      "manifest_sha256": "89ba0169ed769f8bd257d9550f3ac10d181154eb3e7cbec0e1d9a4a8551bc2b2"
+    },
+    "completed": [
+      "01_data_validation",
+      "02_factor_construction",
+      "03_regressions",
+      "04_analysis_interpretation",
+      "05_extensions"
+    ],
+    "success": true,
+    "baseline_changed": [],
+    "new_csvs": [],
+    "elapsed_seconds": 412.27,
+    "comparison": "311 CSV signatures matched the reference run with numeric values rounded to ten decimal places.",
+    "tests_passed": 24,
+    "output_csv_count": 311,
+    "rolling_windows": 639
+  },
+  "first_download": {
+    "inputs": {
+      "snapshot_id": "20261216T223704Z_b7b0c76a",
+      "vintage": "202610",
+      "latest_common_month": "2026-10-31",
+      "analysis_end": "2026-08-31",
+      "pinned": false,
+      "manifest_sha256": "9dc9f40259a77949b46a8c74b1ca782608383be3ba9ac31fd98d8127e9e0c9c2"
+    },
+    "completed": [
+      "01_data_validation",
+      "02_factor_construction",
+      "03_regressions",
+      "04_analysis_interpretation",
+      "05_extensions"
+    ],
+    "success": true,
+    "elapsed_seconds": 409.97,
+    "comparison": "Started without data or results. Downloaded all three datasets directly from Dartmouth. No numerical match required across vintages.",
+    "tests_passed": 24,
+    "output_csv_count": 311,
+    "rolling_windows": 639
   }
 }

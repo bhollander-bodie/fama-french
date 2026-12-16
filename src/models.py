@@ -153,7 +153,9 @@ def export_regression(run, tables, output_dir, prefix, model_label):
         "sample_rule": "complete cases for all portfolios and selected model factors; comparison dates verified",
     })
     pd.DataFrame([metadata]).to_csv(output_dir / f"{prefix}_sample_metadata.csv", index=False)
-    print("Saved results to:", output_dir)
+    project_root = Path(__file__).resolve().parents[1]
+    display_dir = output_dir.relative_to(project_root) if output_dir.is_relative_to(project_root) else output_dir
+    print("Saved results to:", display_dir.as_posix())
 
 
 def estimate_hac_inference(models, maxlags=6):

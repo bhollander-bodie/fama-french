@@ -1,7 +1,8 @@
-"""Run tests and notebooks 01-05 using this Python interpreter; never download data."""
+"""Run the study using locally validated inputs, downloading them on first use."""
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import queue
 import subprocess
@@ -10,6 +11,10 @@ import time
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from src.inputs import prepare_inputs
+
 NOTEBOOKS = ['01_data_validation', '02_factor_construction', '03_regressions',
              '04_analysis_interpretation', '05_extensions']
 
@@ -33,20 +38,7 @@ def signatures():
     return result
 
 
-def verify_inputs():
-    config = json.loads((ROOT / 'reproduction.json').read_text())
-    for relative, expected in config['input_sha256'].items():
-        path = ROOT / relative
-        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
-            raise ValueError(f'Pinned input missing or changed: {relative}')
-    notebook = json.loads((ROOT / 'notebooks/01_data_validation.ipynb').read_text(encoding='utf-8'))
-    expected = f'RAW_SNAPSHOT = "{config["snapshot_id"]}"'
-    if not any(expected in ''.join(c['source']) for c in notebook['cells'] if c['cell_type']=='code'):
-        raise ValueError('Notebook 01 does not select the pinned snapshot.')
-    return config
-
-
-def execute_notebook(name, timeout):
+def execute_notebook(name, timeout, snapshot_id):
     from jupyter_client import KernelManager
     path = ROOT / 'notebooks' / (name + '.ipynb')
     notebook = json.loads(path.read_text(encoding='utf-8'))
@@ -54,7 +46,8 @@ def execute_notebook(name, timeout):
     km.kernel_spec.argv = [sys.executable, '-m', 'ipykernel_launcher', '-f', '{connection_file}']
     client = None
     try:
-        km.start_kernel(cwd=str(ROOT / 'notebooks'))
+        km.start_kernel(cwd=str(ROOT / 'notebooks'),
+                        env={**os.environ, 'FF3_SNAPSHOT': snapshot_id})
         client = km.client(); client.start_channels(); client.wait_for_ready(timeout=90)
         for index, cell in enumerate(notebook['cells']):
             if cell['cell_type'] != 'code': continue
@@ -85,7 +78,9 @@ def execute_notebook(name, timeout):
                 (ROOT / '.reproduction' / f'{name}.failed.ipynb').write_text(json.dumps(notebook,indent=1),encoding='utf-8')
                 raise RuntimeError(f'{name}, cell {index}: {error}')
             print(f'{name}: cell {index} OK', flush=True)
-        path.write_text(json.dumps(notebook,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
+        output = ROOT / '.reproduction/notebooks' / path.name
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(notebook,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
     finally:
         if client is not None: client.stop_channels()
         if km.has_kernel: km.shutdown_kernel(now=True)
@@ -93,38 +88,51 @@ def execute_notebook(name, timeout):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--capture-baseline',action='store_true',help='Record current CSV signatures and exit; run before intentional changes.')
-    parser.add_argument('--verify-baseline',action='store_true',help='Compare regenerated CSVs to the previously captured baseline.')
+    parser.add_argument('--snapshot', default='auto', metavar='auto|pinned|latest|ID',
+                        help='Use the original snapshot if present, otherwise the latest local download. '
+                             'Download on first use. Use pinned for strict offline reference verification.')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--capture-baseline',action='store_true',help='Record current CSV signatures and exit; run before intentional changes.')
+    mode.add_argument('--verify-baseline',action='store_true',help='Compare regenerated CSVs to the previously captured baseline.')
     parser.add_argument('--timeout',type=int,default=1800,help='Seconds per cell, including rolling estimation (default 1800).')
     args=parser.parse_args()
     if args.timeout<=0: parser.error('--timeout must be positive')
     logs=ROOT/'.reproduction'; logs.mkdir(exist_ok=True)
-    config=verify_inputs()
     baseline=logs/'baseline.json'
-    if args.capture_baseline:
-        baseline.write_text(json.dumps(signatures(),indent=2)); print('Captured current CSV baseline.'); return
     if args.verify_baseline and not baseline.exists():
         raise ValueError('Capture a baseline first with --capture-baseline.')
-    report={'python':sys.version,'executable':sys.executable,'snapshot':config['snapshot_id'],'completed':[], 'success':False}
+    if args.capture_baseline:
+        if not (ROOT / 'results/extensions/rolling_120m/model_summary.csv').is_file():
+            raise ValueError('Run the full study before capturing a local output baseline.')
+        baseline.write_text(json.dumps(signatures(),indent=2))
+        print('Captured current CSV baseline.')
+        return
+    inputs = prepare_inputs(ROOT, args.snapshot)
+    print(f"Snapshot {inputs['snapshot_id']} | CRSP {inputs['vintage']} | "
+          f"analysis through {inputs['analysis_end']}", flush=True)
+    if not inputs['pinned']:
+        print('Using a local download. Estimates may differ from the published September 2026 vintage.', flush=True)
+    report={'python':sys.version,'snapshot':inputs['snapshot_id'],'inputs':inputs,'completed':[], 'success':False}
     started=time.monotonic()
     try:
         subprocess.run([sys.executable,'-m','pip','check'],cwd=ROOT,check=True)
         subprocess.run([sys.executable,'-m','pytest','-q','--basetemp',str(logs / ('pytest-' + uuid.uuid4().hex))],cwd=ROOT,check=True)
         for name in NOTEBOOKS:
-            execute_notebook(name,args.timeout); report['completed'].append(name)
+            execute_notebook(name,args.timeout,inputs["snapshot_id"]); report['completed'].append(name)
         if args.verify_baseline:
             before=json.loads(baseline.read_text()); after=signatures()
             changed=[key for key,value in before.items() if after.get(key)!=value]
             report['baseline_changed']=changed
             report['new_csvs']=sorted(set(after)-set(before))
-            if changed: raise ValueError(f'{len(changed)} baseline CSVs changed; see execution report.')
+            if changed or report['new_csvs']:
+                raise ValueError("CSV baseline differs. See .reproduction/execution_report.json.")
         report['success']=True
     except Exception as error:
         report['error']=str(error); raise
     finally:
         report['elapsed_seconds']=time.monotonic()-started
         (logs/'execution_report.json').write_text(json.dumps(report,indent=2))
-    print('PASS: tests and notebooks 01–05 completed.',flush=True)
+    print('PASS: tests and notebooks 01-05 completed. See .reproduction/notebooks for local outputs.',flush=True)
 
 
 if __name__=='__main__': main()
